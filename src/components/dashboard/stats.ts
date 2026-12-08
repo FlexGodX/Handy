@@ -89,7 +89,9 @@ export const computeStats = (
     record,
     totalWords,
     weekChange:
-      lastWeek > 0 ? Math.round(((thisWeek - lastWeek) / lastWeek) * 100) : null,
+      lastWeek > 0
+        ? Math.round(((thisWeek - lastWeek) / lastWeek) * 100)
+        : null,
     wpm,
     speechMinutes,
     typingMinutes,

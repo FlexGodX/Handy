@@ -899,7 +899,8 @@ mod tests {
     fn usage_stats_are_seeded_once_from_dictations() {
         let mut conn = Connection::open_in_memory().expect("open in-memory db");
         HistoryManager::apply_migrations(&mut conn).expect("migrate");
-        conn.execute("DROP TABLE usage_stats", []).expect("drop stats");
+        conn.execute("DROP TABLE usage_stats", [])
+            .expect("drop stats");
         insert_entry(&conn, 10, "one two three", None);
         insert_entry(&conn, 20, "raw", Some("cleaned up text"));
         insert_entry(&conn, 30, "", None);

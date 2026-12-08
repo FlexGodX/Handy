@@ -10,7 +10,10 @@ const at = (day: number, words: number, duration_ms = 0) => ({
 });
 
 // Streak: 6, 7 (today has none yet) → 2; record: 1,2,3 → 3.
-let s = computeStats([at(1, 10), at(2, 10), at(3, 10), at(6, 10), at(7, 10)], now);
+let s = computeStats(
+  [at(1, 10), at(2, 10), at(3, 10), at(6, 10), at(7, 10)],
+  now,
+);
 assert.equal(s.streak, 2);
 assert.equal(s.record, 3);
 assert.equal(s.totalWords, 50);

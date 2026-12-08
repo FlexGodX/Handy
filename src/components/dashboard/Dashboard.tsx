@@ -112,11 +112,22 @@ const Gauge: React.FC<{ wpm: number; typingLabel: string }> = ({
       <text x={tx2 + 14} y={ty2 + 18} className="fill-ink-2 text-[8px]">
         {typingLabel}
       </text>
-      <circle cx={kx} cy={ky} r={4} className="fill-background stroke-logo-primary" strokeWidth={2.5} />
+      <circle
+        cx={kx}
+        cy={ky}
+        r={4}
+        className="fill-background stroke-logo-primary"
+        strokeWidth={2.5}
+      />
       <text x={16} y={94} textAnchor="middle" className="fill-ink-3 text-[8px]">
         0
       </text>
-      <text x={144} y={94} textAnchor="middle" className="fill-ink-3 text-[8px]">
+      <text
+        x={144}
+        y={94}
+        textAnchor="middle"
+        className="fill-ink-3 text-[8px]"
+      >
         {GAUGE_MAX}
       </text>
     </svg>
@@ -214,7 +225,9 @@ export const Dashboard: React.FC<{ onShowHistory: () => void }> = ({
                       key={day.getTime()}
                       title={`${day.toLocaleDateString(locale)} · ${num(words)}`}
                       className={`aspect-square rounded-[3px] ${
-                        day > new Date() ? "opacity-0" : cellClass(words, maxDay)
+                        day > new Date()
+                          ? "opacity-0"
+                          : cellClass(words, maxDay)
                       }`}
                     />
                   );
@@ -298,7 +311,9 @@ export const Dashboard: React.FC<{ onShowHistory: () => void }> = ({
               <Row
                 key={code ?? "unknown"}
                 label={
-                  code ? languageName(code, locale) : t("dashboard.unknownLanguage")
+                  code
+                    ? languageName(code, locale)
+                    : t("dashboard.unknownLanguage")
                 }
                 value={`${num(words)} · ${Math.round((words / s.totalWords) * 100)}%`}
                 share={words / s.totalWords}

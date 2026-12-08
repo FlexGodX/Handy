@@ -19,7 +19,10 @@
     "postProcessing": "पोस्ट प्रोसेस",
     "history": "हिस्ट्री",
     "debug": "डिबग",
-    "about": "बारेमा"
+    "about": "बारेमा",
+    "appName": "Handy Pro",
+    "transcribe": "Transcribe",
+    "home": "Home"
   },
   "onboarding": {
     "customModelDescription": "आधिकारिक रूपमा समर्थित छैन",
@@ -515,7 +518,8 @@
           "options": {
             "none": "कुनै होइन",
             "minimal": "मिनिमल",
-            "live": "लाइभ"
+            "live": "लाइभ",
+            "notch": "Notch"
           }
         },
         "position": {
@@ -718,7 +722,12 @@
       "showMore": "थप देखाउनुहोस्",
       "showLess": "कम देखाउनुहोस्",
       "dropTitle": "ट्रान्सक्राइब गर्न छोड्नुहोस्",
-      "dropDescription": "यो इतिहासमा देखिनेछ।"
+      "dropDescription": "यो इतिहासमा देखिनेछ।",
+      "recordMeeting": "Record Meeting",
+      "stopMeeting": "Stop Meeting",
+      "meetingFailed": "Couldn't record the meeting: {{error}}",
+      "savingMeeting": "Saving…",
+      "meetingNoSystemAudio": "Recording the microphone only: system audio is unavailable (macOS 14.2+ and the audio capture permission are needed)."
     },
     "debug": {
       "title": "डिबग",
@@ -996,5 +1005,36 @@
     "learnMore": "यसलाई कसरी ठिक गर्ने",
     "recorderBlocked": "अहिले सर्टकट रेकर्ड गर्न सकिँदैन — macOS Secure Input ले कुञ्जी इभेन्टहरू रोकिरहेको छ। पहिले Secure Input चेतावनी समाधान गर्नुहोस्।",
     "dismiss": "हटाउनुहोस्"
+  },
+  "transcribe": {
+    "title": "Transcribe a File",
+    "subtitle": "Turn audio or video files into text. Handy Pro transcribes them locally, on this Mac.",
+    "dropHere": "Drop files here",
+    "orClick": "or click to choose",
+    "changeModel": "Change Model",
+    "resultsHint": "Transcripts and meeting recordings appear in History."
+  },
+  "dashboard": {
+    "title": "Home",
+    "streak": "Streak",
+    "days": "days",
+    "record": "Record {{count}} days",
+    "pace": "Speech pace",
+    "wpm": "words per minute",
+    "fasterThanTyping": "{{times}}× faster than typing",
+    "typing": "Typing",
+    "noPace": "Dictate something to measure your pace.",
+    "totalWords": "Total words",
+    "weekChange": "{{value}}% this week",
+    "saved": "Time saved",
+    "typingAt": "Typing ({{wpm}} wpm)",
+    "speech": "Speech",
+    "hoursMinutes": "{{h}} h {{m}} min",
+    "minutes": "{{m}} min",
+    "languages": "Languages",
+    "unknownLanguage": "Unknown",
+    "recent": "Recent",
+    "showAll": "Show all",
+    "empty": "No dictations yet."
   }
 }

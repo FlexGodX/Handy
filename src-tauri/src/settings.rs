@@ -135,14 +135,16 @@ pub enum OverlayPosition {
 
 /// Which recording overlay to display. `Minimal` and `Live` share one base
 /// (the pill); `Live` grows into the panel that shows live transcription text.
-/// `None` hides the overlay entirely. Decoupled from whether the model runs in
-/// streaming mode (that is driven purely by model capability).
+/// `None` hides the overlay entirely. `Notch` is a compact black bar flush
+/// with the top edge, hugging the MacBook notch. Decoupled from whether the
+/// model runs in streaming mode (that is driven purely by model capability).
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Type)]
 #[serde(rename_all = "lowercase")]
 pub enum OverlayStyle {
     None,
     Minimal,
     Live,
+    Notch,
 }
 
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Type, Default)]
@@ -1460,9 +1462,11 @@ fn self_update_possible() -> bool {
     linux_self_update_possible(kind, has_tool)
 }
 
+// Fork: upstream's updater would replace this build (and its meeting/notch
+// features) with a stock Handy release, so self-update stays off.
 #[cfg(not(target_os = "linux"))]
 fn self_update_possible() -> bool {
-    true
+    false
 }
 
 /// Update checks are forced off (without touching the persisted setting) when

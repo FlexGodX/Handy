@@ -19,7 +19,10 @@
     "postProcessing": "후처리",
     "history": "히스토리",
     "debug": "디버그",
-    "about": "정보"
+    "about": "정보",
+    "appName": "Handy Pro",
+    "transcribe": "Transcribe",
+    "home": "Home"
   },
   "onboarding": {
     "customModelDescription": "공식 지원되지 않음",
@@ -515,7 +518,8 @@
           "options": {
             "none": "없음",
             "minimal": "간단",
-            "live": "실시간"
+            "live": "실시간",
+            "notch": "Notch"
           }
         },
         "position": {
@@ -718,7 +722,12 @@
       "showMore": "더 보기",
       "showLess": "간략히 보기",
       "dropTitle": "놓아서 받아쓰기",
-      "dropDescription": "기록에 표시됩니다."
+      "dropDescription": "기록에 표시됩니다.",
+      "recordMeeting": "Record Meeting",
+      "stopMeeting": "Stop Meeting",
+      "meetingFailed": "Couldn't record the meeting: {{error}}",
+      "savingMeeting": "Saving…",
+      "meetingNoSystemAudio": "Recording the microphone only: system audio is unavailable (macOS 14.2+ and the audio capture permission are needed)."
     },
     "debug": {
       "title": "디버그",
@@ -996,5 +1005,36 @@
     "learnMore": "해결 방법",
     "recorderBlocked": "지금은 단축키를 등록할 수 없습니다. macOS Secure Input이 키 이벤트를 차단하고 있습니다. Secure Input 경고를 먼저 해결하세요.",
     "dismiss": "닫기"
+  },
+  "transcribe": {
+    "title": "Transcribe a File",
+    "subtitle": "Turn audio or video files into text. Handy Pro transcribes them locally, on this Mac.",
+    "dropHere": "Drop files here",
+    "orClick": "or click to choose",
+    "changeModel": "Change Model",
+    "resultsHint": "Transcripts and meeting recordings appear in History."
+  },
+  "dashboard": {
+    "title": "Home",
+    "streak": "Streak",
+    "days": "days",
+    "record": "Record {{count}} days",
+    "pace": "Speech pace",
+    "wpm": "words per minute",
+    "fasterThanTyping": "{{times}}× faster than typing",
+    "typing": "Typing",
+    "noPace": "Dictate something to measure your pace.",
+    "totalWords": "Total words",
+    "weekChange": "{{value}}% this week",
+    "saved": "Time saved",
+    "typingAt": "Typing ({{wpm}} wpm)",
+    "speech": "Speech",
+    "hoursMinutes": "{{h}} h {{m}} min",
+    "minutes": "{{m}} min",
+    "languages": "Languages",
+    "unknownLanguage": "Unknown",
+    "recent": "Recent",
+    "showAll": "Show all",
+    "empty": "No dictations yet."
   }
 }

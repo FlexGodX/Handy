@@ -55,6 +55,12 @@ const OVERLAY_HEIGHT: f64 = 50.0;
 const OVERLAY_STREAM_WIDTH: f64 = 400.0;
 const OVERLAY_STREAM_HEIGHT: f64 = 120.0;
 
+// Notch style: a bar hanging from the top edge; its controls sit in a row
+// below the menu-bar strip (38) that the MacBook notch occupies. The card is
+// 38 + 36 tall; the rest is slack. Keep in sync with RecordingOverlay.css.
+const OVERLAY_NOTCH_WIDTH: f64 = 310.0;
+const OVERLAY_NOTCH_HEIGHT: f64 = 84.0;
+
 const NOTICE_STATE: &str = "notice";
 const LIVE_NOTICE_STATE: &str = "live_notice";
 
@@ -279,6 +285,9 @@ fn calculate_overlay_position(
     let settings = settings::get_settings(app_handle);
 
     let x = monitor_x + (monitor_width - width) / 2.0;
+    if settings.overlay_style == OverlayStyle::Notch {
+        return Some((x, monitor_y));
+    }
     let y = match settings.overlay_position {
         OverlayPosition::Top => monitor_y + OVERLAY_TOP_OFFSET,
         OverlayPosition::Bottom => {
@@ -549,7 +558,12 @@ fn show_overlay_state(app_handle: &AppHandle, state: &str) {
 
 fn show_overlay_state_on_main(app_handle: &AppHandle, state: &str) {
     // Size the overlay for this state (compact vs. streaming), then position it.
-    let (width, height) = overlay_dimensions(state);
+    let (width, height) = if settings::get_settings(app_handle).overlay_style == OverlayStyle::Notch
+    {
+        (OVERLAY_NOTCH_WIDTH, OVERLAY_NOTCH_HEIGHT)
+    } else {
+        overlay_dimensions(state)
+    };
     if let Some(overlay_window) = app_handle.get_webview_window("recording_overlay") {
         // Invalidate any delayed hide still in flight from a previous session
         // (see `hide_recording_overlay`).

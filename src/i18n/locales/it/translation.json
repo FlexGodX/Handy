@@ -19,7 +19,10 @@
     "postProcessing": "Post-Elaborazione",
     "history": "Cronologia",
     "debug": "Debug",
-    "about": "Informazioni"
+    "about": "Informazioni",
+    "appName": "Handy Pro",
+    "transcribe": "Transcribe",
+    "home": "Home"
   },
   "onboarding": {
     "customModelDescription": "Non ufficialmente supportato",
@@ -515,7 +518,8 @@
           "options": {
             "none": "Nessuno",
             "minimal": "Minimo",
-            "live": "In tempo reale"
+            "live": "In tempo reale",
+            "notch": "Notch"
           }
         },
         "position": {
@@ -718,7 +722,12 @@
       "showMore": "Mostra di più",
       "showLess": "Mostra di meno",
       "dropTitle": "Rilascia per trascrivere",
-      "dropDescription": "Comparirà nella cronologia."
+      "dropDescription": "Comparirà nella cronologia.",
+      "recordMeeting": "Record Meeting",
+      "stopMeeting": "Stop Meeting",
+      "meetingFailed": "Couldn't record the meeting: {{error}}",
+      "savingMeeting": "Saving…",
+      "meetingNoSystemAudio": "Recording the microphone only: system audio is unavailable (macOS 14.2+ and the audio capture permission are needed)."
     },
     "debug": {
       "title": "Debug",
@@ -996,5 +1005,36 @@
     "learnMore": "Come risolvere",
     "recorderBlocked": "Non è possibile registrare scorciatoie in questo momento: Secure Input di macOS sta bloccando gli eventi dei tasti. Risolvi prima l'avviso di Secure Input.",
     "dismiss": "Ignora"
+  },
+  "transcribe": {
+    "title": "Transcribe a File",
+    "subtitle": "Turn audio or video files into text. Handy Pro transcribes them locally, on this Mac.",
+    "dropHere": "Drop files here",
+    "orClick": "or click to choose",
+    "changeModel": "Change Model",
+    "resultsHint": "Transcripts and meeting recordings appear in History."
+  },
+  "dashboard": {
+    "title": "Home",
+    "streak": "Streak",
+    "days": "days",
+    "record": "Record {{count}} days",
+    "pace": "Speech pace",
+    "wpm": "words per minute",
+    "fasterThanTyping": "{{times}}× faster than typing",
+    "typing": "Typing",
+    "noPace": "Dictate something to measure your pace.",
+    "totalWords": "Total words",
+    "weekChange": "{{value}}% this week",
+    "saved": "Time saved",
+    "typingAt": "Typing ({{wpm}} wpm)",
+    "speech": "Speech",
+    "hoursMinutes": "{{h}} h {{m}} min",
+    "minutes": "{{m}} min",
+    "languages": "Languages",
+    "unknownLanguage": "Unknown",
+    "recent": "Recent",
+    "showAll": "Show all",
+    "empty": "No dictations yet."
   }
 }

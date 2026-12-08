@@ -83,6 +83,20 @@ pub struct HistoryEntry {
     pub language_source: Option<LanguageSource>,
 }
 
+/// One dictation's contribution to the dashboard.
+#[derive(Clone, Debug, Serialize, Deserialize, Type)]
+pub struct UsageStat {
+    pub timestamp: i64,
+    pub words: i64,
+    /// 0 when unknown (dictations recorded before stats existed).
+    pub duration_ms: i64,
+    pub language: Option<String>,
+}
+
+fn count_words(text: &str) -> i64 {
+    text.split_whitespace().count() as i64
+}
+
 pub struct HistoryManager {
     app_handle: AppHandle,
     recordings_dir: PathBuf,
@@ -183,6 +197,82 @@ impl HistoryManager {
             }
         }
 
+        // Usage stats outlive history retention, so the dashboard keeps counting
+        // after entries are cleaned up. Same reasoning as above: no user_version bump.
+        let has_stats: bool = conn.query_row(
+            "SELECT COUNT(*) > 0 FROM sqlite_master WHERE type='table' AND name='usage_stats'",
+            [],
+            |row| row.get(0),
+        )?;
+        if !has_stats {
+            conn.execute_batch(
+                "CREATE TABLE usage_stats (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    timestamp INTEGER NOT NULL,
+                    words INTEGER NOT NULL,
+                    duration_ms INTEGER NOT NULL,
+                    language TEXT
+                );",
+            )?;
+            // Seed from the dictations still in history; their durations are unknown (0).
+            let rows: Vec<(i64, String, Option<String>)> = conn
+                .prepare(
+                    "SELECT timestamp, COALESCE(post_processed_text, transcription_text), language
+                     FROM transcription_history WHERE source_name IS NULL",
+                )?
+                .query_map([], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))?
+                .collect::<rusqlite::Result<_>>()?;
+            for (ts, text, lang) in rows {
+                let words = count_words(&text);
+                if words > 0 {
+                    conn.execute(
+                        "INSERT INTO usage_stats (timestamp, words, duration_ms, language) VALUES (?1, ?2, 0, ?3)",
+                        params![ts, words, lang],
+                    )?;
+                }
+            }
+            info!("Created the usage_stats table");
+        }
+
+        Ok(())
+    }
+
+    /// Every recorded dictation, oldest first, for the dashboard.
+    pub fn get_usage_stats(&self) -> Result<Vec<UsageStat>> {
+        let conn = self.get_connection()?;
+        let rows = conn
+            .prepare(
+                "SELECT timestamp, words, duration_ms, language FROM usage_stats ORDER BY timestamp",
+            )?
+            .query_map([], |r| {
+                Ok(UsageStat {
+                    timestamp: r.get(0)?,
+                    words: r.get(1)?,
+                    duration_ms: r.get(2)?,
+                    language: r.get(3)?,
+                })
+            })?
+            .collect::<rusqlite::Result<_>>()?;
+        Ok(rows)
+    }
+
+    fn record_usage(&self, entry: &HistoryEntry) -> Result<()> {
+        let text = entry
+            .post_processed_text
+            .as_deref()
+            .unwrap_or(&entry.transcription_text);
+        let words = count_words(text);
+        if words == 0 {
+            return Ok(());
+        }
+        // 16 kHz mono 16-bit WAV (see save_wav_file): 32 bytes per ms after the 44-byte header.
+        let duration_ms = fs::metadata(self.recordings_dir.join(&entry.file_name))
+            .map(|m| m.len().saturating_sub(44) / 32)
+            .unwrap_or(0) as i64;
+        self.get_connection()?.execute(
+            "INSERT INTO usage_stats (timestamp, words, duration_ms, language) VALUES (?1, ?2, ?3, ?4)",
+            params![entry.timestamp, words, duration_ms, entry.language],
+        )?;
         Ok(())
     }
 
@@ -306,6 +396,9 @@ impl HistoryManager {
             language_source,
         })?;
 
+        if let Err(e) = self.record_usage(&entry) {
+            warn!("Failed to record usage stats: {e}");
+        }
         self.cleanup_old_entries()?;
 
         Ok(entry)
@@ -800,6 +893,34 @@ mod tests {
         // Opening it again changes nothing.
         HistoryManager::apply_migrations(&mut conn).expect("migrate again");
         assert_eq!(user_version(&conn), MIGRATIONS.len() as i32);
+    }
+
+    #[test]
+    fn usage_stats_are_seeded_once_from_dictations() {
+        let mut conn = Connection::open_in_memory().expect("open in-memory db");
+        HistoryManager::apply_migrations(&mut conn).expect("migrate");
+        conn.execute("DROP TABLE usage_stats", []).expect("drop stats");
+        insert_entry(&conn, 10, "one two three", None);
+        insert_entry(&conn, 20, "raw", Some("cleaned up text"));
+        insert_entry(&conn, 30, "", None);
+        conn.execute(
+            "INSERT INTO transcription_history (file_name, timestamp, title, transcription_text, source_name)
+             VALUES ('f.wav', 40, 'f', 'a file transcript', 'meeting.mp3')",
+            [],
+        )
+        .expect("insert file entry");
+
+        HistoryManager::apply_migrations(&mut conn).expect("migrate");
+        HistoryManager::apply_migrations(&mut conn).expect("migrate again");
+
+        let words: Vec<(i64, i64)> = conn
+            .prepare("SELECT timestamp, words FROM usage_stats ORDER BY timestamp")
+            .unwrap()
+            .query_map([], |r| Ok((r.get(0)?, r.get(1)?)))
+            .unwrap()
+            .collect::<rusqlite::Result<_>>()
+            .unwrap();
+        assert_eq!(words, vec![(10, 3), (20, 3)]);
     }
 
     #[test]

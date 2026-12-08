@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Handy",
+  "productName": "Handy Pro",
   "version": "0.10.3",
-  "identifier": "com.pais.handy",
+  "identifier": "com.handyplus.app",
   "build": {
     "beforeDevCommand": "bun run dev",
     "devUrl": "http://localhost:1420",
@@ -40,7 +40,7 @@
       "files": {},
       "hardenedRuntime": true,
       "minimumSystemVersion": "10.15",
-      "signingIdentity": "-",
+      "signingIdentity": "Handy Plus Local Signing",
       "entitlements": "Entitlements.plist"
     },
     "linux": {

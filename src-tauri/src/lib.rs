@@ -16,6 +16,7 @@ mod language_detection;
 mod languages;
 mod llm_client;
 mod managers;
+mod meeting;
 mod memory;
 mod notices;
 mod overlay;
@@ -28,6 +29,8 @@ mod settings;
 mod shortcut;
 mod signal_handle;
 mod system_languages;
+#[cfg(target_os = "macos")]
+mod system_tap;
 mod transcription_coordinator;
 mod transcription_hook;
 mod tray;
@@ -220,6 +223,7 @@ fn initialize_core_logic(app_handle: &AppHandle) {
     app_handle.manage(transcription_manager.clone());
     app_handle.manage(history_manager.clone());
     app_handle.manage(tray::TrayState::new());
+    app_handle.manage(meeting::MeetingRecorder::default());
     app_handle.manage(TranscriptionJobManager::new(app_handle));
 
     // Note: Shortcuts are NOT initialized here.
@@ -812,12 +816,16 @@ pub fn run(cli_args: CliArgs) {
             commands::transcription::get_language_status,
             commands::transcription::unload_model_manually,
             commands::history::get_history_entries,
+            commands::history::get_usage_stats,
             commands::history::toggle_history_entry_saved,
             commands::history::get_audio_file_path,
             commands::history::delete_history_entry,
             commands::history::retry_history_entry_transcription,
             commands::history::cancel_history_entry_transcription,
             commands::history::transcribe_file,
+            meeting::start_meeting_recording,
+            meeting::stop_meeting_recording,
+            meeting::meeting_recording_elapsed,
             commands::history::update_history_limit,
             commands::history::update_recording_retention_period,
             helpers::clamshell::is_laptop,
@@ -1020,7 +1028,7 @@ pub fn run(cli_args: CliArgs) {
             // for portable mode (redirects WebView2 cache to portable Data dir)
             let mut win_builder =
                 tauri::WebviewWindowBuilder::new(app, "main", tauri::WebviewUrl::App("/".into()))
-                    .title("Handy")
+                    .title("Handy Pro")
                     .inner_size(utils::MAIN_WINDOW_SIZE.0, utils::MAIN_WINDOW_SIZE.1)
                     .min_inner_size(utils::MAIN_WINDOW_SIZE.0, utils::MAIN_WINDOW_SIZE.1)
                     .resizable(true)

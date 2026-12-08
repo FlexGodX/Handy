@@ -11,7 +11,6 @@ import {
   Check,
   Copy,
   FileAudio,
-  FilePlus,
   FolderOpen,
   RotateCcw,
   Star,
@@ -35,11 +34,7 @@ import { formatDateTime } from "@/utils/dateFormat";
 import { AudioPlayer, AudioPlayerGroup } from "../../ui/AudioPlayer";
 import { Button } from "../../ui/Button";
 import { copyToClipboard } from "./clipboard";
-import {
-  pickAndTranscribeFiles,
-  useFileReadsStore,
-  type FileRead,
-} from "./transcribeFiles";
+import { useFileReadsStore, type FileRead } from "./transcribeFiles";
 
 const IconButton: React.FC<{
   onClick: () => void;
@@ -283,15 +278,6 @@ export const HistorySettings: React.FC = () => {
     }
   };
 
-  const transcribeFile = async () => {
-    try {
-      await pickAndTranscribeFiles();
-    } catch (error) {
-      console.error("Failed to pick a file to transcribe:", error);
-      notify({ title: t("settings.history.transcribeFailed") });
-    }
-  };
-
   const openRecordingsFolder = async () => {
     try {
       const result = await commands.openRecordingsFolder();
@@ -349,18 +335,13 @@ export const HistorySettings: React.FC = () => {
   return (
     <div className="max-w-3xl w-full mx-auto space-y-6">
       <div className="space-y-2">
-        <div className="px-4 flex items-center justify-between">
+        <div className="px-1 flex items-center justify-between">
           <div>
-            <h2 className="text-xs font-medium text-ink-3 uppercase tracking-wide">
+            <h2 className="text-[17px] font-semibold text-text">
               {t("settings.history.title")}
             </h2>
           </div>
           <div className="flex items-center gap-2">
-            <HeaderButton
-              onClick={transcribeFile}
-              label={t("settings.history.transcribeFile")}
-              icon={FilePlus}
-            />
             <HeaderButton
               onClick={openRecordingsFolder}
               label={t("settings.history.openFolder")}
@@ -368,9 +349,7 @@ export const HistorySettings: React.FC = () => {
             />
           </div>
         </div>
-        <div className="bg-background border border-line rounded-lg overflow-visible">
-          {content}
-        </div>
+        <div className="bg-card rounded-2xl overflow-visible">{content}</div>
       </div>
     </div>
   );

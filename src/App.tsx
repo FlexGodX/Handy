@@ -28,7 +28,9 @@ import {
 import { DebugSettings, ModelsSettings } from "./components/settings";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { FileDropOverlay } from "./components/FileDropOverlay";
+import { TranscribeSettings } from "./components/settings/transcribe/TranscribeSettings";
 import { Sidebar, SidebarSection, SECTIONS_CONFIG } from "./components/Sidebar";
+import { Dashboard } from "./components/dashboard/Dashboard";
 import { WhatsNewGate } from "./components/whats-new";
 import { useSettings } from "./hooks/useSettings";
 import { useSettingsStore } from "./stores/settingsStore";
@@ -57,6 +59,17 @@ const renderSettingsContent = (
       <ModelsSettings onChangeLanguages={() => onSectionChange("general")} />
     );
   }
+  if (section === "home") {
+    return <Dashboard onShowHistory={() => onSectionChange("history")} />;
+  }
+  if (section === "transcribe") {
+    return (
+      <TranscribeSettings
+        onShowHistory={() => onSectionChange("history")}
+        onChangeModel={() => onSectionChange("models")}
+      />
+    );
+  }
   if (section === "debug") {
     return (
       <DebugSettings
@@ -83,7 +96,7 @@ function App() {
   // is still on disk: they must update it before the app can transcribe.
   const [migrationModelId, setMigrationModelId] = useState<string | null>(null);
   const [currentSection, setCurrentSection] =
-    useState<SidebarSection>("general");
+    useState<SidebarSection>("home");
   const showHistory = useCallback(() => setCurrentSection("history"), []);
   const { settings, updateSetting } = useSettings();
   const direction = getLanguageDirection(i18n.language);

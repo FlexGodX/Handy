@@ -12,14 +12,19 @@
   /* Palette source of truth. Each themed color is defined once as a
      light/dark pair; the active tokens below and the `data-theme` overrides
      in App.css reference these, so a hex value lives in exactly one place. */
-  --light-color-text: #0f0f0f;
-  --light-color-background: #fbfbfb;
-  --light-color-logo-primary: #faa2ca;
-  --light-color-logo-stroke: #382731;
+  /* Handy Plus: neutral greys with one macOS-blue accent (no pink). */
+  --light-color-text: #1d1d1f;
+  --light-color-background: #f5f5f7;
+  --light-color-logo-primary: #007aff;
+  --light-color-logo-stroke: #1d1d1f;
+  --light-color-card: #ffffff;
+  --light-color-sidebar: #ececee;
 
-  --dark-color-text: #fbfbfb;
-  --dark-color-background: #2c2b29;
-  --dark-color-logo-primary: #f28cbb;
+  --dark-color-text: #f5f5f7;
+  --dark-color-background: #1e1e1e;
+  --dark-color-logo-primary: #0a84ff;
+  --dark-color-card: #2a2a2a;
+  --dark-color-sidebar: #252525;
 
   /* Status colors. Each has a -wash tint below. */
   --light-color-warning: #d97706;
@@ -76,9 +81,9 @@
     #1f1a1e;
 
   /* The wordmark. Dark mode outlines it in white to cut down on pinks. */
-  --light-color-wordmark: var(--light-color-logo-primary);
+  --light-color-wordmark: var(--light-color-text);
   --light-color-wordmark-stroke: var(--light-color-logo-stroke);
-  --dark-color-wordmark: var(--dark-color-logo-primary);
+  --dark-color-wordmark: var(--dark-color-text);
   --dark-color-wordmark-stroke: var(--dark-color-text);
 
   /* Mascot outline and face; dark mode uses the background, not muddy plum. */
@@ -127,13 +132,15 @@
   );
 
   /* Tokens that do not change between light and dark */
-  --color-background-ui: #da5893;
+  --color-background-ui: #0a84ff;
   --color-mid-gray: #808080;
 
   /* Active palette — defaults to light, follows the OS via the media query
      below, or is forced by `data-theme` (see the overrides below). */
   --color-text: var(--light-color-text);
   --color-background: var(--light-color-background);
+  --color-card: var(--light-color-card);
+  --color-sidebar: var(--light-color-sidebar);
   --color-logo-primary: var(--light-color-logo-primary);
   --color-warning: var(--light-color-warning);
   --color-error: var(--light-color-error);
@@ -172,6 +179,10 @@
   :root {
     --color-text: var(--dark-color-text);
     --color-background: var(--dark-color-background);
+    --color-card: var(--dark-color-card);
+    --color-sidebar: var(--dark-color-sidebar);
+    --color-card: var(--dark-color-card);
+    --color-sidebar: var(--dark-color-sidebar);
     --color-logo-primary: var(--dark-color-logo-primary);
     --color-warning: var(--dark-color-warning);
     --color-error: var(--dark-color-error);
@@ -205,6 +216,8 @@
 :root[data-theme="light"] {
   --color-text: var(--light-color-text);
   --color-background: var(--light-color-background);
+  --color-card: var(--light-color-card);
+  --color-sidebar: var(--light-color-sidebar);
   --color-logo-primary: var(--light-color-logo-primary);
   --color-warning: var(--light-color-warning);
   --color-error: var(--light-color-error);
@@ -227,6 +240,8 @@
 :root[data-theme="dark"] {
   --color-text: var(--dark-color-text);
   --color-background: var(--dark-color-background);
+  --color-card: var(--dark-color-card);
+  --color-sidebar: var(--dark-color-sidebar);
   --color-logo-primary: var(--dark-color-logo-primary);
   --color-warning: var(--dark-color-warning);
   --color-error: var(--dark-color-error);
@@ -251,23 +266,23 @@
    `transparent` is the color at that alpha. */
 @supports not (color: color-mix(in srgb, red 50%, blue)) {
   :root {
-    --dark-color-demo-window: #343332;
+    --dark-color-demo-window: #272727;
     --light-demo-wallpaper:
-      radial-gradient(110% 80% at 90% 105%, #fbcfe3 0%, transparent 60%),
+      radial-gradient(110% 80% at 90% 105%, #7ebafd 0%, transparent 60%),
       radial-gradient(90% 80% at 5% -5%, #ded7f4 0%, transparent 62%), #f0ebf6;
     --dark-demo-wallpaper:
-      radial-gradient(110% 80% at 90% 105%, #533543 0%, transparent 60%),
+      radial-gradient(110% 80% at 90% 105%, #173355 0%, transparent 60%),
       radial-gradient(90% 80% at 5% -5%, #403658 0%, transparent 62%), #1f1a1e;
     --light-demo-pill-shadow:
-      0 0 0 1px rgba(218, 88, 147, 0.16), 0 10px 26px -10px rgba(0, 0, 0, 0.35);
+      0 0 0 1px rgba(10, 132, 255, 0.16), 0 10px 26px -10px rgba(0, 0, 0, 0.35);
     --dark-demo-pill-shadow:
-      0 0 0 1px rgba(242, 140, 187, 0.2), 0 10px 26px -10px rgba(0, 0, 0, 0.6);
-    --light-color-moss-wash: #e3ece8;
-    --dark-color-moss-wash: #39413a;
-    --light-color-warning-wash: #f7ebde;
-    --dark-color-warning-wash: #494028;
-    --light-color-error-wash: #f7e1e1;
-    --dark-color-error-wash: #493533;
+      0 0 0 1px rgba(10, 132, 255, 0.2), 0 10px 26px -10px rgba(0, 0, 0, 0.6);
+    --light-color-moss-wash: #dde7e4;
+    --dark-color-moss-wash: #2d3631;
+    --light-color-warning-wash: #f2e6da;
+    --dark-color-warning-wash: #3d351f;
+    --light-color-error-wash: #f2dcde;
+    --dark-color-error-wash: #3d2a2a;
 
     --color-line-strong: rgba(128, 128, 128, 0.8);
     --color-line: rgba(128, 128, 128, 0.2);
@@ -275,12 +290,12 @@
 
     /* These follow --color-text / --color-plum, so they need a light/dark
        pair and the same theme switching as the tokens above. */
-    --light-color-ink-2: rgba(15, 15, 15, 0.6);
-    --dark-color-ink-2: rgba(251, 251, 251, 0.6);
-    --light-color-plum-pick: rgba(56, 39, 49, 0.6);
-    --dark-color-plum-pick: rgba(251, 251, 251, 0.6);
-    --light-color-plum-faint: rgba(56, 39, 49, 0.22);
-    --dark-color-plum-faint: rgba(251, 251, 251, 0.22);
+    --light-color-ink-2: rgba(29, 29, 31, 0.6);
+    --dark-color-ink-2: rgba(245, 245, 247, 0.6);
+    --light-color-plum-pick: rgba(29, 29, 31, 0.6);
+    --dark-color-plum-pick: rgba(245, 245, 247, 0.6);
+    --light-color-plum-faint: rgba(29, 29, 31, 0.22);
+    --dark-color-plum-faint: rgba(245, 245, 247, 0.22);
 
     --color-ink-2: var(--light-color-ink-2);
     --color-plum-pick: var(--light-color-plum-pick);

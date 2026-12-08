@@ -1,8 +1,10 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { Dropdown } from "../ui/Dropdown";
+import { OverlayPreview } from "./OverlayPreview";
 import { SettingContainer } from "../ui/SettingContainer";
 import { useSettings } from "../../hooks/useSettings";
+import { useOsType } from "@/hooks/useOsType";
 import type { OverlayPosition, OverlayStyle } from "@/bindings";
 
 interface ShowOverlayProps {
@@ -14,6 +16,7 @@ export const ShowOverlay: React.FC<ShowOverlayProps> = React.memo(
   ({ descriptionMode = "tooltip", grouped = false }) => {
     const { t } = useTranslation();
     const { getSetting, updateSetting, isUpdating } = useSettings();
+    const osType = useOsType();
 
     const styleOptions = [
       {
@@ -28,6 +31,15 @@ export const ShowOverlay: React.FC<ShowOverlayProps> = React.memo(
         value: "live",
         label: t("settings.advanced.overlay.style.options.live"),
       },
+      // The notch bar is placed only by the macOS overlay code.
+      ...(osType === "macos"
+        ? [
+            {
+              value: "notch",
+              label: t("settings.advanced.overlay.style.options.notch"),
+            },
+          ]
+        : []),
     ];
 
     const positionOptions = [
@@ -55,18 +67,51 @@ export const ShowOverlay: React.FC<ShowOverlayProps> = React.memo(
           description={t("settings.advanced.overlay.style.description")}
           descriptionMode={descriptionMode}
           grouped={grouped}
+          layout="stacked"
         >
-          <Dropdown
-            options={styleOptions}
-            selectedValue={selectedStyle}
-            onSelect={(value) =>
-              updateSetting("overlay_style", value as OverlayStyle)
-            }
-            disabled={isUpdating("overlay_style")}
-          />
+          <div
+            className="grid gap-3 pt-1"
+            style={{
+              gridTemplateColumns: `repeat(${styleOptions.length}, minmax(0, 1fr))`,
+            }}
+          >
+            {styleOptions.map((option) => {
+              const picked = option.value === selectedStyle;
+              return (
+                <button
+                  key={option.value}
+                  type="button"
+                  disabled={isUpdating("overlay_style")}
+                  onClick={() =>
+                    updateSetting("overlay_style", option.value as OverlayStyle)
+                  }
+                  className="flex flex-col items-center gap-2 cursor-pointer disabled:cursor-wait group"
+                >
+                  <span
+                    className={`relative block w-full h-20 rounded-xl overflow-hidden transition-shadow ${
+                      picked
+                        ? "ring-2 ring-logo-primary"
+                        : "ring-1 ring-line group-hover:ring-line-strong"
+                    }`}
+                    style={{
+                      background:
+                        "linear-gradient(135deg, #e9e6f2 0%, #d9dbe8 55%, #c9cfe0 100%)",
+                    }}
+                  >
+                    <OverlayPreview style={option.value as OverlayStyle} />
+                  </span>
+                  <span
+                    className={`text-xs ${picked ? "font-semibold text-text" : "text-ink-3"}`}
+                  >
+                    {option.label}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </SettingContainer>
 
-        {selectedStyle !== "none" && (
+        {selectedStyle !== "none" && selectedStyle !== "notch" && (
           <SettingContainer
             title={t("settings.advanced.overlay.position.title")}
             description={t("settings.advanced.overlay.position.description")}

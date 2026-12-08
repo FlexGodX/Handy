@@ -130,7 +130,16 @@ impl TranscriptionJobManager {
         if samples.is_empty() {
             return Err(anyhow!("The file has no audio"));
         }
+        let source_name = path
+            .file_name()
+            .map(|n| n.to_string_lossy().into_owned())
+            .unwrap_or_else(|| path.display().to_string());
+        self.queue_recording(samples, source_name)
+    }
 
+    /// Saves 16 kHz mono `samples` as a recording, adds it to History under
+    /// `source_name` and queues its transcription.
+    pub fn queue_recording(&self, samples: Vec<f32>, source_name: String) -> Result<HistoryEntry> {
         let hm = self.app.state::<Arc<HistoryManager>>();
         let file_name = format!("handy-file-{}.wav", chrono::Utc::now().timestamp_millis());
         let recording = hm.get_audio_file_path(&file_name);
@@ -144,10 +153,6 @@ impl TranscriptionJobManager {
         }
         drop(samples);
 
-        let source_name = path
-            .file_name()
-            .map(|n| n.to_string_lossy().into_owned())
-            .unwrap_or_else(|| path.display().to_string());
         let entry = match hm.save_file_entry(file_name, source_name) {
             Ok(entry) => entry,
             Err(e) => {

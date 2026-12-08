@@ -6,14 +6,10 @@
   /* Near-opaque app surface (theme.css --color-background at 98%). Auto-flips
      light/dark with --color-background, so no dark-mode override is needed. */
   --s-surface: color-mix(in srgb, var(--color-background) 98%, transparent);
-  /* Accent = logo pink; flips automatically via --color-logo-primary. */
-  --s-accent: var(--color-logo-primary);
+  /* Monochrome accent: the theme's text color, flipping light/dark with it. */
+  --s-accent: var(--color-text);
   /* The rest come from theme.css, which already follows the theme setting. */
-  --s-accent-soft: color-mix(
-    in srgb,
-    var(--color-logo-primary) 20%,
-    transparent
-  );
+  --s-accent-soft: color-mix(in srgb, var(--color-text) 20%, transparent);
   --s-muted: var(--color-ink-2);
   --s-faint: var(--color-ink-3);
   --s-border: var(--color-line);
@@ -39,18 +35,18 @@
   :root {
     /* Opaque instead of 98%: looks the same. */
     --s-surface: var(--color-background);
-    --s-accent-soft: rgba(250, 162, 202, 0.2); /* light logo-primary at 20% */
+    --s-accent-soft: rgba(29, 29, 31, 0.2); /* light text at 20% */
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --s-accent-soft: rgba(242, 140, 187, 0.2); /* dark logo-primary at 20% */
+      --s-accent-soft: rgba(245, 245, 247, 0.2); /* dark text at 20% */
     }
   }
   :root[data-theme="light"] {
-    --s-accent-soft: rgba(250, 162, 202, 0.2);
+    --s-accent-soft: rgba(29, 29, 31, 0.2);
   }
   :root[data-theme="dark"] {
-    --s-accent-soft: rgba(242, 140, 187, 0.2);
+    --s-accent-soft: rgba(245, 245, 247, 0.2);
   }
 }
 /* ============================================================
@@ -477,4 +473,42 @@
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* Notch style: a black bar hanging from the top edge, like the Dynamic
+   Island. Its top --ov-notch-h is the menu-bar strip (where the MacBook notch
+   sits), so the controls show in a row just below it. The window is
+   OVERLAY_NOTCH_* in overlay.rs; keep --ov-notch-w in sync.
+   shortcut: fixed 38px strip (notched MacBooks); read NSScreen.safeAreaInsets for exact heights. */
+.ov-stage.notch {
+  --ov-notch-w: 300px;
+  --ov-notch-h: 38px;
+  --s-accent: #fff;
+  --s-accent-soft: rgba(255, 255, 255, 0.25);
+  --s-muted: rgba(255, 255, 255, 0.55);
+  --s-faint: rgba(255, 255, 255, 0.55);
+  align-items: flex-start;
+}
+.ov-stage.notch .scard.compact {
+  /* !important beats the inline width a notice sets to hug its title. */
+  width: var(--ov-notch-w) !important;
+  padding-top: var(--ov-notch-h);
+  background: #000;
+  border: none;
+  border-radius: 0 0 22px 22px;
+  transform-origin: top center;
+}
+.ov-stage.notch .sbase {
+  height: 36px;
+  padding: 0 14px;
+}
+.ov-stage.notch .swork-label,
+.ov-stage.notch .nlabel {
+  color: #fff;
+}
+.ov-stage.notch .sx {
+  color: rgba(255, 255, 255, 0.6);
+}
+.ov-stage.notch .sx:hover {
+  color: #fff;
 }

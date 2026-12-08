@@ -8,6 +8,8 @@
 @theme inline {
   --color-text: var(--color-text);
   --color-background: var(--color-background);
+  --color-card: var(--color-card);
+  --color-sidebar: var(--color-sidebar);
   --color-background-ui: var(--color-background-ui);
   --color-logo-primary: var(--color-logo-primary);
   --color-warning: var(--color-warning);

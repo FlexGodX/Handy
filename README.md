@@ -1,3 +1,36 @@
+# Handy Pro
+
+**English** | [Русский](README.ru.md)
+
+Handy Pro is a personal fork of [Handy](https://github.com/cjpais/Handy) (based on v0.10.3), a free, offline speech-to-text app. Everything still runs locally on your computer.
+
+## What this fork adds
+
+- **Meeting recording**: records your microphone and system audio together (macOS Core Audio process tap), then transcribes the whole meeting.
+- **Notch overlay**: a new recording-overlay style that sits at the top of the screen, next to the existing Minimal and Live styles, with a live preview in settings.
+- **Dashboard**: usage stats on the home screen.
+- **File transcription page**: a dedicated settings section for transcribing audio files.
+- **Handy Pro branding**: own app name, icons and tray icons, so it can be installed next to upstream Handy.
+
+Local LLM cleanup of transcripts works through upstream's post-processing (for example Ollama via the Custom provider at `localhost:11434`).
+
+## Build
+
+Same as upstream: see [BUILD.md](BUILD.md).
+
+```bash
+bun install
+bun run tauri dev
+```
+
+The macOS build signs with a local identity set in `src-tauri/tauri.conf.json` (`signingIdentity`). Change it to `"-"` for ad-hoc signing if you don't have that certificate.
+
+## Credits
+
+All the core work is by the [Handy](https://github.com/cjpais/Handy) authors and contributors. The upstream README follows below.
+
+---
+
 # Handy
 
 [![Discord](https://img.shields.io/badge/Discord-%235865F2.svg?style=for-the-badge&logo=discord&logoColor=white)](https://discord.com/invite/WVBeWsNXK4)
